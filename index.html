@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineer Nadeim - Math Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d2b3e;
+    --teal:#0fb5ae;
+    --teal-dark:#0a8f89;
+    --coral:#ff6b5e;
+    --gold:#f4b942;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Nunito',sans-serif;
+    background:linear-gradient(160deg,#fdf6ec 0%,#f6eee0 50%,#f0e7d5 100%);
+    min-height:100vh;
+    color:var(--navy);
+    padding-bottom:60px;
+  }
+  header{
+    text-align:center;
+    padding:36px 20px 24px;
+    color:var(--navy);
+  }
+  .logo-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:78px;height:78px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold), #c98a1f);
+    font-family:'Baloo 2',cursive;
+    font-weight:800;
+    font-size:1.6rem;
+    color:var(--navy);
+    box-shadow:0 8px 20px rgba(200,140,30,.35);
+    border:3px solid #fff;
+    margin-bottom:10px;
+  }
+  header h1{
+    font-family:'Baloo 2',cursive;
+    font-size:1.9rem;
+    letter-spacing:.5px;
+  }
+  header p{
+    opacity:.7;
+    margin-top:6px;
+    font-size:.95rem;
+  }
+
+  .tabs{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    max-width:760px;
+    margin:0 auto 28px;
+    padding:0 16px;
+  }
+  .tab-pill{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    background:#fff;
+    border:1.5px solid #e6dcc8;
+    color:var(--navy);
+    padding:9px 16px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:.88rem;
+    transition:.25s;
+    user-select:none;
+    box-shadow:0 3px 10px rgba(90,70,40,.08);
+  }
+  .tab-pill .num{
+    background:#f0e8d8;
+    width:22px;height:22px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;
+    flex-shrink:0;
+  }
+  .tab-pill:hover{border-color:var(--teal);color:var(--teal-dark);}
+  .tab-pill.active{
+    background:var(--teal);
+    border-color:var(--teal);
+    color:#fff;
+    box-shadow:0 6px 16px rgba(15,181,174,.35);
+  }
+  .tab-pill.active .num{background:#fff3;}
+  @media (max-width:600px){
+    .tabs{grid-template-columns:repeat(2,1fr);max-width:460px;}
+  }
+
+  main{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 16px;
+  }
+
+  .section-panel{display:none;animation:fade .4s ease;}
+  .section-panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  .section-title{
+    background:#fff;
+    border-radius:16px;
+    padding:18px 22px;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    box-shadow:0 6px 18px rgba(90,70,40,.1);
+    border-left:6px solid var(--accent, var(--teal));
+  }
+  .section-title .dot{
+    width:14px;height:14px;border-radius:50%;
+    background:var(--accent, var(--teal));
+    flex-shrink:0;
+  }
+  .section-title h2{
+    font-family:'Baloo 2',cursive;
+    font-size:1.3rem;
+    color:var(--navy);
+  }
+  .section-title span.term{
+    font-size:.78rem;
+    color:#999;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+  }
+
+  .lesson-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:18px;
+  }
+
+  .lesson-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(90,70,40,.12);
+    transition:.25s;
+    display:flex;
+    flex-direction:column;
+  }
+  .lesson-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 16px 32px rgba(90,70,40,.22);
+  }
+
+  .lesson-banner{
+    position:relative;
+    height:110px;
+    background:linear-gradient(120deg, var(--g1), var(--g2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .lesson-banner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.35) 1.5px, transparent 1.5px);
+    background-size:16px 16px;
+    opacity:.45;
+  }
+  .lesson-emoji{
+    font-size:2.9rem;
+    position:relative;
+    z-index:1;
+    filter:drop-shadow(0 5px 8px rgba(0,0,0,.28));
+    transition:.3s;
+    line-height:1;
+  }
+  .lesson-card:hover .lesson-emoji{
+    transform:scale(1.2) rotate(-6deg);
+  }
+  .badge-status{
+    position:absolute;
+    top:10px;right:12px;
+    background:rgba(255,255,255,.92);
+    color:var(--navy);
+    font-size:.65rem;
+    font-weight:800;
+    letter-spacing:.5px;
+    padding:4px 10px;
+    border-radius:20px;
+    z-index:1;
+  }
+
+  .lesson-body{
+    padding:16px 18px 18px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .lesson-title-en{
+    font-family:'Baloo 2',cursive;
+    font-size:1.05rem;
+    color:var(--navy);
+    margin-bottom:8px;
+  }
+  .lesson-desc-en{
+    font-size:.82rem;
+    color:#5c5347;
+    line-height:1.45;
+  }
+
+  .card-actions{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+  }
+  .action-btn{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    padding:10px 4px;
+    border-radius:12px;
+    font-size:.72rem;
+    font-weight:700;
+    cursor:pointer;
+    border:1.5px solid #eee2cd;
+    background:#fdf9f1;
+    color:#6b6152;
+    transition:.2s;
+  }
+  .action-btn svg{width:18px;height:18px;stroke:currentColor;}
+  .action-btn:hover{
+    border-color:var(--g1,#0fb5ae);
+    color:var(--g1,#0fb5ae);
+    background:#fff;
+    transform:translateY(-2px);
+  }
+  .action-btn:active{transform:scale(.96);}
+
+  .toast{
+    position:fixed;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--navy);
+    color:#fff;
+    padding:12px 22px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:.85rem;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+    opacity:0;
+    transition:.3s;
+    pointer-events:none;
+    z-index:50;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  footer{
+    text-align:center;
+    color:#a3927a;
+    font-size:.8rem;
+    margin-top:30px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">EN</div>
+  <h1>Engineer Nadeim — Math Hub</h1>
+  <p>Full curriculum · Lessons · Videos · Quizzes</p>
+</header>
+
+<div class="tabs" id="tabs"></div>
+
+<main id="main"></main>
+
+<div class="toast" id="toast"></div>
+
+<footer>© Engineer Nadeim Math Hub</footer>
+
+<script>
+// Vibrant gradient palette — rotates across cards
+const GRADS = [
+  ["#14b8a6","#0d9488"],
+  ["#fbbf24","#f59e0b"],
+  ["#a855f7","#d946ef"],
+  ["#22c55e","#16a34a"],
+  ["#3b82f6","#2563eb"],
+  ["#f97316","#ea580c"],
+  ["#ec4899","#db2777"],
+  ["#06b6d4","#0891b2"],
+  ["#ef4444","#dc2626"],
+  ["#8b5cf6","#7c3aed"]
+];
+
+const DATA = [
+  {
+    id: 1,
+    title: "Number and Place Value",
+    term: "Autumn Term",
+    color: "#14b8a6",
+    lessons: [
+      { en:"Counting in Multiples", emoji:"🔢", descEn:"Skip-count forwards and backwards using different multiples with visual number patterns." },
+      { en:"Counting Backwards Through Zero", emoji:"🌡️", descEn:"Understand negative numbers by counting backwards past zero on a number line." },
+      { en:"Place Value and Partitioning", emoji:"🧱", descEn:"Break numbers into thousands, hundreds, tens and ones with an interactive place value chart." },
+      { en:"1000 More or Less", emoji:"🚀", descEn:"Quickly find 1000 more or less than any 4-digit number using place value rules." },
+      { en:"Ordering and Comparing Numbers", emoji:"⚖️", descEn:"Compare numbers using greater than, less than and equal to symbols." },
+      { en:"Rounding", emoji:"🎯", descEn:"Round numbers to the nearest 10, 100 and 1000 with a golden rule method." },
+      { en:"Decimal Numbers and Fractions", emoji:"🍕", descEn:"Connect decimal numbers to fractions using tenths and hundredths." },
+      { en:"Roman Numerals", emoji:"🏛️", descEn:"Read and write Roman numerals up to 1000 with conversion tricks." },
+      { en:"Solving Number Problems", emoji:"🧩", descEn:"Apply place value skills to solve mixed word problems step by step." }
+    ]
+  },
+  {
+    id: 2,
+    title: "Calculations",
+    term: "Autumn Term",
+    color: "#3b82f6",
+    lessons: [
+      { en:"Written Addition", emoji:"➕", descEn:"Add large numbers using the column method with carrying." },
+      { en:"Written Subtraction", emoji:"➖", descEn:"Subtract large numbers using column subtraction with borrowing." },
+      { en:"Estimating and Checking", emoji:"🔍", descEn:"Estimate answers before calculating and check results for accuracy." },
+      { en:"Using Times Tables", emoji:"🧮", descEn:"Recall times tables fluently to speed up multiplication problems." },
+      { en:"Mental Multiplying and Dividing", emoji:"🧠", descEn:"Multiply and divide mentally using place value and known facts." },
+      { en:"Factor Pairs", emoji:"🌳", descEn:"Find all factor pairs of a number using a systematic method." },
+      { en:"Written Multiplication", emoji:"✖️", descEn:"Multiply multi-digit numbers using the long multiplication method." },
+      { en:"Solving Calculation Problems", emoji:"🏆", descEn:"Combine all four operations to solve real-life word problems." }
+    ]
+  },
+  {
+    id: 3,
+    title: "Fractions and Decimals",
+    term: "Spring Term",
+    color: "#22c55e",
+    lessons: [
+      { en:"Counting in Hundredths", emoji:"💯", descEn:"Count forwards and backwards in hundredths on a number line." },
+      { en:"Equivalent Fractions", emoji:"🍫", descEn:"Find equivalent fractions using multiplication and division of numerator and denominator." },
+      { en:"Adding and Subtracting Fractions", emoji:"🥧", descEn:"Add and subtract fractions with the same and related denominators." },
+      { en:"Fractions of Amounts", emoji:"🍰", descEn:"Calculate a fraction of a given quantity using division and multiplication." },
+      { en:"Decimals", emoji:"🔟", descEn:"Read, write and understand decimal numbers up to three places." },
+      { en:"Writing Fractions as Decimals", emoji:"🔄", descEn:"Convert common fractions into their decimal equivalents." },
+      { en:"Dividing by 10 and 100", emoji:"➗", descEn:"Divide whole and decimal numbers by 10 and 100 using place value shifts." },
+      { en:"Rounding Decimals", emoji:"🎱", descEn:"Round decimal numbers to the nearest whole number or tenth." },
+      { en:"Comparing Decimals", emoji:"🔀", descEn:"Order and compare decimal numbers using place value columns." },
+      { en:"Solving Fraction and Decimal Problems", emoji:"🧩", descEn:"Apply fraction and decimal skills to solve mixed word problems." }
+    ]
+  },
+  {
+    id: 4,
+    title: "Measurement",
+    term: "Summer Term",
+    color: "#f59e0b",
+    lessons: [
+      { en:"Units", emoji:"📏", descEn:"Convert between metric units of length, mass and capacity." },
+      { en:"Perimeter", emoji:"🖼️", descEn:"Calculate the perimeter of rectilinear shapes using addition." },
+      { en:"Area", emoji:"🟩", descEn:"Find the area of rectangles and compound shapes using counting and formulas." },
+      { en:"Money", emoji:"💰", descEn:"Solve money problems involving addition, subtraction and change." },
+      { en:"Clocks", emoji:"⏰", descEn:"Read analogue and digital clocks in 12-hour and 24-hour formats." },
+      { en:"Time Problems", emoji:"⏳", descEn:"Solve problems involving durations, timetables and time intervals." }
+    ]
+  },
+  {
+    id: 5,
+    title: "Geometry",
+    term: "Summer Term",
+    color: "#f97316",
+    lessons: [
+      { en:"Comparing 2D Shapes", emoji:"🔷", descEn:"Identify and compare properties of different 2D shapes." },
+      { en:"Comparing Angles", emoji:"📐", descEn:"Classify angles as acute, right, obtuse or reflex." },
+      { en:"Finding Lines of Symmetry", emoji:"🦋", descEn:"Identify lines of symmetry in various 2D shapes." },
+      { en:"Completing Symmetrical Shapes", emoji:"🪞", descEn:"Complete a shape given one half and its line of symmetry." },
+      { en:"Coordinates", emoji:"📍", descEn:"Plot and read coordinates in all four quadrants of a grid." },
+      { en:"Translations", emoji:"🕹️", descEn:"Translate shapes on a coordinate grid using direction and distance." },
+      { en:"Drawing Shapes on Grids", emoji:"✏️", descEn:"Draw 2D shapes accurately on a coordinate grid." }
+    ]
+  },
+  {
+    id: 6,
+    title: "Statistics",
+    term: "Summer Term",
+    color: "#ef4444",
+    lessons: [
+      { en:"Bar Charts", emoji:"📊", descEn:"Read and interpret data displayed in bar charts." },
+      { en:"Time Graphs", emoji:"📈", descEn:"Interpret line graphs that show change over time." },
+      { en:"Interpreting Charts and Graphs", emoji:"🕵️", descEn:"Compare and draw conclusions from a range of chart types." }
+    ]
+  }
+];
+
+const BTN_ICONS = {
+  video: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>`,
+  lesson: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`,
+  quiz: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z"></path></svg>`
+};
+
+const tabsEl = document.getElementById('tabs');
+const mainEl = document.getElementById('main');
+const toastEl = document.getElementById('toast');
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(()=> toastEl.classList.remove('show'), 1800);
+}
+
+function buildTabs(){
+  DATA.forEach((section, idx) => {
+    const pill = document.createElement('div');
+    pill.className = 'tab-pill' + (idx===0 ? ' active' : '');
+    pill.dataset.id = section.id;
+    pill.innerHTML = `<span class="num">${section.id}</span><span>${section.title}</span>`;
+    pill.addEventListener('click', () => switchSection(section.id));
+    tabsEl.appendChild(pill);
+  });
+}
+
+function buildPanels(){
+  DATA.forEach((section, idx) => {
+    const panel = document.createElement('div');
+    panel.className = 'section-panel' + (idx===0 ? ' active' : '');
+    panel.id = 'panel-' + section.id;
+    panel.style.setProperty('--accent', section.color);
+
+    const titleBlock = document.createElement('div');
+    titleBlock.className = 'section-title';
+    titleBlock.innerHTML = `
+      <div class="dot"></div>
+      <div>
+        <h2>Section ${section.id} — ${section.title}</h2>
+        <span class="term">${section.term}</span>
+      </div>
+    `;
+    panel.appendChild(titleBlock);
+
+    const grid = document.createElement('div');
+    grid.className = 'lesson-grid';
+
+    section.lessons.forEach((lesson, i) => {
+      const grad = GRADS[i % GRADS.length];
+      const card = document.createElement('div');
+      card.className = 'lesson-card';
+      card.style.setProperty('--g1', grad[0]);
+      card.style.setProperty('--g2', grad[1]);
+      card.innerHTML = `
+        <div class="lesson-banner">
+          <span class="badge-status">SOON</span>
+          <div class="lesson-emoji">${lesson.emoji}</div>
+        </div>
+        <div class="lesson-body">
+          <div class="lesson-title-en">Lesson ${i+1} · ${lesson.en}</div>
+          <div class="lesson-desc-en">${lesson.descEn}</div>
+          <div class="card-actions">
+            <button class="action-btn video">${BTN_ICONS.video}Video</button>
+            <button class="action-btn lesson">${BTN_ICONS.lesson}Lesson</button>
+            <button class="action-btn quiz">${BTN_ICONS.quiz}Quiz</button>
+          </div>
+        </div>
+      `;
+      const [videoBtn, lessonBtn, quizBtn] = card.querySelectorAll('.action-btn');
+      videoBtn.addEventListener('click', () => showToast(`Video for "${lesson.en}" coming soon`));
+      lessonBtn.addEventListener('click', () => showToast(`Lesson page for "${lesson.en}" coming soon`));
+      quizBtn.addEventListener('click', () => showToast(`Quiz for "${lesson.en}" coming soon`));
+      grid.appendChild(card);
+    });
+
+    panel.appendChild(grid);
+    mainEl.appendChild(panel);
+  });
+}
+
+function switchSection(id){
+  document.querySelectorAll('.tab-pill').forEach(p => {
+    p.classList.toggle('active', Number(p.dataset.id) === id);
+  });
+  document.querySelectorAll('.section-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'panel-' + id);
+  });
+}
+
+buildTabs();
+buildPanels();
+</script>
+
+</body>
+</html>
